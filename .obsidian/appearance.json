@@ -1,0 +1,10 @@
+{
+  "textFontFamily": "FiraCode Nerd Font Mono",
+  "cssTheme": "Minimal",
+  "accentColor": "#2ecb71",
+  "nativeMenus": true,
+  "translucency": false,
+  "enabledCssSnippets": [
+    "theme"
+  ]
+}

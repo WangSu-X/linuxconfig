@@ -1,0 +1,27 @@
+.hl-yellow {
+  background-color: #fff3a3;
+  color: #222;
+  padding: 0 0.2em;
+  border-radius: 4px;
+}
+
+.hl-green {
+  background-color: #c8f7c5;
+  color: #222;
+  padding: 0 0.2em;
+  border-radius: 4px;
+}
+
+.hl-red {
+  background-color: #ffd6d6;
+  color: #222;
+  padding: 0 0.2em;
+  border-radius: 4px;
+}
+
+.hl-blue {
+  background-color: #d6eaff;
+  color: #222;
+  padding: 0 0.2em;
+  border-radius: 4px;
+}

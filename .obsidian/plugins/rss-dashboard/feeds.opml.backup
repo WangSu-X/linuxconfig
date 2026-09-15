@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>RSS dashboard feeds</title>
+    <dateCreated>Wed, 09 Sep 2026 14:17:40 GMT</dateCreated>
+  </head>
+  <body>
+    <outline text="Uncategorized" title="Uncategorized">
+    </outline>
+    <outline text="Videos" title="Videos">
+    </outline>
+    <outline text="Podcasts" title="Podcasts">
+    </outline>
+    <outline text="RSS" title="RSS">
+      <outline text="Manjusaka" title="Manjusaka" type="rss" xmlUrl="https://www.manjusaka.blog/atom.xml" category="RSS"/>
+      <outline text="GitHub All Languages Daily Trending" title="GitHub All Languages Daily Trending" type="rss" xmlUrl="https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml" category="RSS"/>
+      <outline text="GitHub All Languages Weekly Trending" title="GitHub All Languages Weekly Trending" type="rss" xmlUrl="https://mshibanami.github.io/GitHubTrendingRSS/weekly/all.xml" category="RSS"/>
+      <outline text="汇尘轩 - 锦恢的博客" title="汇尘轩 - 锦恢的博客" type="rss" xmlUrl="https://kirigaya.cn/rss.xml" category="RSS"/>
+    </outline>
+  </body>
+</opml>

@@ -1,0 +1,9 @@
+{
+  "id": "space-leader-sidebar",
+  "name": "Space Leader Sidebar",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "Use Space then e in Vim normal mode to toggle the left sidebar.",
+  "author": "local",
+  "isDesktopOnly": false
+}

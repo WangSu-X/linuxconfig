@@ -1,0 +1,6 @@
+# Local credentials and machine-specific configuration
+**/auth.json
+**/session*.json
+*.secret
+templates/codex/config.local.toml
+templates/mihomo/config.local.yaml

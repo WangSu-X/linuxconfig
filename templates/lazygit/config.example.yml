@@ -1,0 +1,10 @@
+gui:
+  language: auto
+  nerdFontsVersion: ""
+  showIcons: false
+  scrollOffMargin: 2
+
+git:
+  commit:
+    autoWrapCommitMessage: true
+    autoWrapWidth: 72

@@ -1,0 +1,25 @@
+# Replace the example endpoint and credentials with values supplied by your provider.
+mixed-port: 7890
+allow-lan: false
+bind-address: 127.0.0.1
+mode: rule
+log-level: info
+ipv6: false
+
+proxies:
+  - name: example-node
+    type: socks5
+    server: proxy.example.invalid
+    port: 1080
+
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - example-node
+      - DIRECT
+
+rules:
+  - DOMAIN,localhost,DIRECT
+  - GEOIP,PRIVATE,DIRECT
+  - MATCH,PROXY

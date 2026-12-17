@@ -1,0 +1,13 @@
+# Set a model supported by the selected provider.
+model = "<MODEL_ID>"
+model_reasoning_effort = "medium"
+cli_auth_credentials_store = "file"
+
+# Uncomment and fill these fields for a custom OpenAI-compatible provider.
+# model_provider = "custom"
+# [model_providers.custom]
+# name = "custom"
+# base_url = "https://<API_HOST>/v1"
+# wire_api = "responses"
+# requires_openai_auth = true
+# Keep tokens in Codex's local authentication store or a secret manager.

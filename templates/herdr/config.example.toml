@@ -1,0 +1,8 @@
+[theme]
+# Choose a built-in HerdR theme.
+name = "catppuccin"
+
+[terminal]
+# Start terminal panes as login shells so shell environment files are loaded.
+shell_mode = "login"
+new_cwd = "follow"

@@ -227,7 +227,7 @@ local function open()
   end
   local function start()
     local parts={}
-    s.job=vim.system({vim.fn.expand("~/.local/share/dsh-workbuddy/runtime/bin/node"),root.."live.cjs"},{
+    s.job=vim.system({vim.fn.exepath("node"),root.."live.cjs"},{
       stdin=true,stdout=function(err,chunk)
         if not chunk then return end
         local startpos=1

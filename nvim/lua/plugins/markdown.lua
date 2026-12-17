@@ -3,7 +3,13 @@ return {
     "MeanderingProgrammer/render-markdown.nvim",
     -- Register before FileType so Lazy doesn't run the Markdown ftplugin twice.
     lazy = false,
-    opts = { preset = "lazy", file_types = { "markdown" }, checkbox = { enabled = true } },
+    opts = {
+      enabled = true,
+      preset = "lazy",
+      file_types = { "markdown" },
+      checkbox = { enabled = true },
+      win_options = { conceallevel = { default = 2, rendered = 2 } },
+    },
     config = function(_, opts)
       local markdown = require("render-markdown")
       markdown.setup(opts)

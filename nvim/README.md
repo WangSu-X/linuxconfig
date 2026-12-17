@@ -1,5 +1,5 @@
-# LazyVim Configuration
+# LazyVim 配置
 
-This directory contains the Neovim configuration. See the repository's [coding environment guide](../docs/coding.md) for installation steps, plugin descriptions, and keymaps.
+本目录存放 Neovim 配置。安装步骤、插件说明和快捷键请参阅仓库中的[编码环境指南](../docs/coding.md)。
 
-Review `lua/plugins/` to customize plugins. The `lazy-lock.json` file records the plugin revisions used by this configuration.
+可在 `lua/plugins/` 中调整插件。`lazy-lock.json` 记录了当前配置使用的插件版本。

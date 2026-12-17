@@ -1,13 +1,13 @@
 # Codex Agent
 
-Install the Codex CLI using the official installation method for the target platform. Sign in on that machine with `codex login`, then check the session with `codex login status`.
+根据目标平台的官方安装方式安装 Codex CLI。在目标机器上运行 `codex login` 登录，再用 `codex login status` 检查登录状态。
 
-The sample configuration is in `templates/codex/config.example.toml`. Copy it to `~/.codex/config.toml` and set the model and provider values that are available to your account. For an OpenAI-compatible service, add a provider section using that service's documented base URL and wire protocol. Do not put API keys in this repository or in a shared configuration file.
+配置示例位于 `templates/codex/config.example.toml`。将其复制到 `~/.codex/config.toml`，并填写账户可用的模型和服务商配置。若使用兼容 OpenAI API 的服务，请根据服务文档添加 provider 配置，包括 API 基础地址和接口协议。不要将 API Key 写入本仓库或共享配置文件。
 
-If you maintain separate accounts or providers, keep a separate Codex home directory for each profile. The [ZSH example](../templates/zshrc.example) provides `cx-use <profile>`, `cx-use default`, and `cx_status` for switching and inspecting profiles. For example, run `cx-use <profile>` and then `codex login` to authenticate that profile. Use `CODEX_DEFAULT_PROFILE=<profile>` in a local shell configuration when you want one profile selected automatically. Each profile uses `$HOME/.codex/profiles/<profile>` and gets its own Codex configuration and authentication. Protect authentication files with mode `600`.
+如果需要使用多个账户或服务商，请为每个 profile 使用独立的 Codex 主目录。[ZSH 示例](../templates/zshrc.example)提供 `cx-use <profile>`、`cx-use default` 和 `cx_status`，用于切换及查看 profile。运行 `cx-use <profile>` 后再运行 `codex login`，即可登录到对应 profile。若希望每次启动时自动选择一个 profile，可在本地 shell 配置文件中设置 `CODEX_DEFAULT_PROFILE=<profile>`。各 profile 的目录为 `$HOME/.codex/profiles/<profile>`，分别保存自己的 Codex 配置和认证信息。认证文件权限应设为 `600`。
 
-Profile names may contain letters, numbers, dots, underscores, and hyphens. Set each profile's provider and model in its `config.toml`, then authenticate it with `codex login` while that profile is active.
+profile 名称可包含字母、数字、点、下划线和连字符。在各 profile 的 `config.toml` 中设置相应的服务商和模型，然后在该 profile 生效时运行 `codex login` 完成认证。
 
-## Validation
+## 验证
 
-Run `codex --version` and `codex login status` for every profile. Confirm that the selected profile points at the intended provider before using it.
+对每个 profile 运行 `codex --version` 和 `codex login status`。使用前确认当前 profile 指向预期的服务商。

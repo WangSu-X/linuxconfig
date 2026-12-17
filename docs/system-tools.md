@@ -1,27 +1,29 @@
-# System Tools
+# 系统工具
 
-Prepare the shell and command-line tools before configuring the agent or editor.
+在配置 Agent 和编辑器之前，先准备好 shell 和命令行工具。
 
 ## ZSH
 
-Install ZSH and any prompt or plugin manager required by your setup. Copy `templates/zshrc.example` to `~/.zshrc`, then update the shell plugin list to match plugins installed on the server. Set a UTF-8 locale in the account environment when the server does not provide one. The example includes `proxy_on` and `proxy_off` helpers, plus `cx-use <profile>` for Codex backend profiles. Configure profile names and the optional default in a local shell file.
+安装 ZSH 以及当前配置所需的提示符或插件管理器。将 `templates/zshrc.example` 复制为 `~/.zshrc`，并根据服务器上实际安装的插件调整插件列表。如果服务器没有提供 UTF-8 locale，请在账户环境中设置。
 
-Make ZSH the login shell with `chsh -s "$(command -v zsh)"` when permitted. Start a new login session to apply the change.
+示例包含 `proxy_on`、`proxy_off` 代理函数，以及用于切换 Codex 后端 profile 的 `cx-use <profile>`。请在本机 shell 配置文件中设置 profile 名称和可选的默认 profile。
+
+如果有权限，可运行 `chsh -s "$(command -v zsh)"` 将 ZSH 设为登录 shell。重新登录后新设置才会生效。
 
 ## HerdR
 
-Install HerdR using its current upstream installation instructions. The optional example is in `templates/herdr/config.example.toml`. Place customized settings at `~/.config/herdr/config.toml`. HerdR can generate its current defaults with `herdr --default-config`.
+按照 HerdR 上游提供的最新安装说明安装。可选配置示例位于 `templates/herdr/config.example.toml`。将自定义配置放到 `~/.config/herdr/config.toml`。运行 `herdr --default-config` 可以生成当前版本的默认配置。
 
 ## lazygit
 
-Install lazygit using the package manager or release method supported by the server distribution. The optional user configuration is in `templates/lazygit/config.example.yml`. Place it at `~/.config/lazygit/config.yml` and customize only the settings you need.
+使用目标 Linux 发行版支持的软件包管理器或发布包安装 lazygit。可选用户配置示例位于 `templates/lazygit/config.example.yml`。将其放到 `~/.config/lazygit/config.yml`，并按需调整。
 
-## Proxy
+## 代理
 
-Install Mihomo or another compatible proxy client. `templates/mihomo/config.example.yaml` shows the local listener and rule structure. Replace the example proxy node with a server or provider configured for your account. Keep subscription URLs and credentials in an untracked local file.
+安装 Mihomo 或其他兼容代理客户端。`templates/mihomo/config.example.yaml` 展示了本地监听和规则配置结构。请将示例节点替换为账户对应的服务商或代理服务器配置。订阅链接和凭据应保存在 Git 未跟踪的本地文件中。
 
-Add the local HTTP and SOCKS listener ports to `templates/zshrc.example`, then load the file in a new shell. The `proxy_on` and `proxy_off` functions only set or clear shell proxy variables. Start and stop the proxy client separately using your service manager or the command documented by its package.
+将本地 HTTP 和 SOCKS 监听端口填入 `templates/zshrc.example`，然后在新 shell 中加载配置。`proxy_on` 和 `proxy_off` 函数只负责设置或清除 shell 代理环境变量。代理客户端需要通过系统服务管理器或软件包文档中的命令单独启动和停止。
 
-## Validation
+## 验证
 
-Check the active shell with `printf '%s\n' "$SHELL"`, verify locale output with `locale`, and confirm installed tools with `zsh --version`, `herdr --version`, and `lazygit --version`. Test the configured proxy with a request to a service reachable from your environment.
+运行 `printf '%s\n' "$SHELL"` 检查当前 shell，运行 `locale` 检查 locale，并通过 `zsh --version`、`herdr --version` 和 `lazygit --version` 确认工具已安装。使用当前网络环境可访问的服务测试代理配置。

@@ -1,22 +1,22 @@
-# Linux Development Environment
+# Linux 开发环境配置
 
-This repository is a setup handbook and a collection of portable configuration examples for a Linux development machine. Fill in machine-specific paths, proxy endpoints, model providers, and account details on the target server. Keep credentials and private configuration files out of Git.
+本仓库是一份 Linux 开发环境配置手册，并提供可移植的配置示例。请在目标服务器上填写机器专属路径、代理地址、模型服务商和账户信息。凭据和私有配置文件不要提交到 Git。
 
-## Setup Pipeline
+## 配置流程
 
-1. Prepare the [system tools](docs/system-tools.md). Install ZSH, HerdR, lazygit, and a proxy client, then fill in the local settings.
-2. Configure the [Codex agent](docs/agent.md). Install the CLI, sign in on the target machine, and select the required provider profile.
-3. Set up the [coding environment](docs/coding.md). Install Neovim prerequisites and enable the LazyVim configuration from `nvim/`.
+1. 配置[系统工具](docs/system-tools.md)，安装 ZSH、HerdR、lazygit 和代理客户端，并填写本机设置。
+2. 配置 [Codex Agent](docs/agent.md)，安装 CLI，在目标机器上登录并选择所需的后端 profile。
+3. 配置[编码环境](docs/coding.md)，安装 Neovim 依赖，并启用 `nvim/` 下的 LazyVim 配置。
 
-Each guide links to example files under `templates/`. Examples contain placeholders and need local values before use.
+各指南会链接到 `templates/` 中的示例文件。示例中的占位内容需要在使用前替换为本机配置。
 
-## Repository Layout
+## 仓库结构
 
-- `nvim/` contains the LazyVim configuration and plugin specifications.
-- `templates/` contains example ZSH, Mihomo, Codex, HerdR, and lazygit settings.
-- `docs/` contains setup and maintenance instructions for each pipeline stage.
-- `.vimrc`, `.ideavimrc`, and `.obsidian.vimrc` preserve configurations for Vim-compatible editors.
+- `nvim/` 存放 LazyVim 配置及插件定义。
+- `templates/` 存放 ZSH、Mihomo、Codex、HerdR 和 lazygit 的配置示例。
+- `docs/` 存放各阶段的配置和维护说明。
+- `.vimrc`、`.ideavimrc` 和 `.obsidian.vimrc` 保留 Vim 兼容编辑器的配置。
 
-## Privacy
+## 隐私与凭据
 
-Do not commit authentication files, subscription URLs, API keys, proxy credentials, server addresses, private paths, session history, or local machine state. Store secrets in the target machine's credential store or ignored local files.
+不要提交认证文件、订阅链接、API Key、代理凭据、服务器地址、私有路径、会话历史或本机状态。请将机密信息保存在目标机器的凭据存储或 Git 忽略的本地文件中。

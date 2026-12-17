@@ -4,7 +4,7 @@ Prepare the shell and command-line tools before configuring the agent or editor.
 
 ## ZSH
 
-Install ZSH and any prompt or plugin manager required by your setup. Copy `templates/zshrc.example` to `~/.zshrc`, then update the shell plugin list to match plugins installed on the server. Set a UTF-8 locale in the account environment when the server does not provide one.
+Install ZSH and any prompt or plugin manager required by your setup. Copy `templates/zshrc.example` to `~/.zshrc`, then update the shell plugin list to match plugins installed on the server. Set a UTF-8 locale in the account environment when the server does not provide one. The example includes `proxy_on` and `proxy_off` helpers, plus `cx-use <profile>` for Codex backend profiles. Configure profile names and the optional default in a local shell file.
 
 Make ZSH the login shell with `chsh -s "$(command -v zsh)"` when permitted. Start a new login session to apply the change.
 

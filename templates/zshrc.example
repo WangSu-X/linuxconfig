@@ -26,4 +26,41 @@ proxy_off() {
   unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY all_proxy ALL_PROXY
 }
 
+cx_status() {
+  local codex_home="${CODEX_HOME:-$HOME/.codex}"
+  if [[ "$codex_home" == "$HOME/.codex/profiles/"* ]]; then
+    print "Codex profile: ${codex_home##*/}"
+  else
+    print "Codex home: $codex_home"
+  fi
+}
+
+cx-use() {
+  if (( $# != 1 )); then
+    print -u2 'Usage: cx-use <profile|default>'
+    return 2
+  fi
+
+  if [[ "$1" == default ]]; then
+    unset CODEX_HOME
+    cx_status
+    return
+  fi
+
+  if [[ -z "$1" || "$1" == *[^A-Za-z0-9._-]* ]]; then
+    print -u2 'Profile names may contain letters, numbers, dots, underscores, and hyphens.'
+    return 2
+  fi
+
+  local profile_home="$HOME/.codex/profiles/$1"
+  mkdir -p "$profile_home" || return
+  chmod 700 "$HOME/.codex/profiles" "$profile_home"
+  export CODEX_HOME="$profile_home"
+  cx_status
+}
+
 [[ ! -r "$HOME/.config/dev-shell.local.zsh" ]] || source "$HOME/.config/dev-shell.local.zsh"
+
+if [[ -z "$CODEX_HOME" && -n "${CODEX_DEFAULT_PROFILE:-}" ]]; then
+  cx-use "$CODEX_DEFAULT_PROFILE"
+fi

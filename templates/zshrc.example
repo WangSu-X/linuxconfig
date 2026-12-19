@@ -1,3 +1,7 @@
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
 export LANG=zh_CN.UTF-8
 export LC_CTYPE=zh_CN.UTF-8
 export EDITOR=nvim
@@ -5,11 +9,18 @@ export VISUAL="$EDITOR"
 export PATH="$HOME/.local/bin:$PATH"
 
 export ZSH="${ZSH:-$HOME/.oh-my-zsh}"
+ZSH_CUSTOM="${ZSH_CUSTOM:-$ZSH/custom}"
 ZSH_THEME="powerlevel10k/powerlevel10k"
 
-# Keep only plugins installed on this machine.
 plugins=(git zsh-autosuggestions z extract)
 [[ ! -r "$ZSH/oh-my-zsh.sh" ]] || source "$ZSH/oh-my-zsh.sh"
+
+# The plugin checks whether the variable exists, so unset it after loading.
+if [[ -n "${TMUX:-}" ]]; then
+  unset ZSH_AUTOSUGGEST_USE_ASYNC
+fi
+
+[[ ! -r "$HOME/.p10k.zsh" ]] || source "$HOME/.p10k.zsh"
 
 proxy_on() {
   local port="${MIHOMO_HTTP_PORT:-7890}"
@@ -63,4 +74,9 @@ cx-use() {
 
 if [[ -z "$CODEX_HOME" && -n "${CODEX_DEFAULT_PROFILE:-}" ]]; then
   cx-use "$CODEX_DEFAULT_PROFILE"
+fi
+
+# Load syntax highlighting after local configuration and other plugins.
+if [[ -r "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]]; then
+  source "$ZSH_CUSTOM/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 fi

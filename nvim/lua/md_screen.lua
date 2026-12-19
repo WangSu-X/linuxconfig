@@ -2,13 +2,18 @@ local M = {}
 local api = vim.api
 local term = require("snacks.image.terminal")
 local active
-local root = vim.fn.stdpath("data") .. "/md-screen/"
+local root = vim.fn.stdpath("config") .. "/md-screen"
 local function open()
   if active then active.close() return end
   if vim.bo.filetype ~= "markdown" then return vim.notify("请在 Markdown 文件中打开预览") end
   if not term.env().supported then return vim.notify("未检测到终端图像支持，可使用 Space c p") end
   local left, src = api.nvim_get_current_win(), api.nvim_get_current_buf()
   if api.nvim_win_get_width(left)<65 then return vim.notify("请先放大编辑窗口") end
+  if vim.fn.executable("node") == 0 or not vim.uv.fs_stat(root .. "/node_modules/puppeteer-core/package.json") then
+    local install = "npm ci --prefix " .. vim.fn.shellescape(root)
+    return vim.notify("Markdown 终端预览需要 Node.js 和 npm 依赖，请运行 " .. install, vim.log.levels.WARN)
+  end
+  local app = require("lazy.core.config").plugins["markdown-preview.nvim"].dir .. "/app"
   local buf = api.nvim_create_buf(false,true)
   vim.bo[buf].bufhidden = "wipe"
   vim.bo[buf].buftype = "nofile"
@@ -227,7 +232,10 @@ local function open()
   end
   local function start()
     local parts={}
-    s.job=vim.system({vim.fn.exepath("node"),root.."live.cjs"},{
+    local tmpdir = vim.fn.stdpath("cache") .. "/md-screen-" .. vim.uv.os_get_passwd().uid
+    vim.fn.mkdir(tmpdir, "p", 448)
+    s.job=vim.system({vim.fn.exepath("node"),root.."/live.cjs",app},{
+      env = { TMPDIR = tmpdir },
       stdin=true,stdout=function(err,chunk)
         if not chunk then return end
         local startpos=1
@@ -254,7 +262,18 @@ local function open()
     local source=api.nvim_buf_get_lines(src,0,-1,false)
     s.busy={width=w,tile=tileHeight,count=#source,editing=s.editing and s.images~=nil}
     s.editing=false
-    s.job:write(vim.json.encode({width=w*8,theme=vim.o.background,tileHeight=tileHeight,source=table.concat(source,"\n")}).."\n")
+    local request = {
+      width = w * 8,
+      theme = vim.o.background,
+      tileHeight = tileHeight,
+      source = table.concat(source, "\n"),
+      filename = api.nvim_buf_get_name(src),
+    }
+    local ok = pcall(s.job.write, s.job, vim.json.encode(request) .. "\n")
+    if not ok then
+      s.job,s.busy=nil,nil
+      vim.notify("Markdown 渲染进程已退出，请检查 Node/Chromium 环境",vim.log.levels.ERROR)
+    end
   end
   local function refresh(delay)
     s.revision=s.revision+1

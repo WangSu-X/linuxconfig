@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@sparticuz/chromium": "^131.0.1",
+    "highlight.js": "^11.13.0",
+    "markdown-it": "^14.3.4",
+    "puppeteer-core": "^23.11.1"
+  }
+}

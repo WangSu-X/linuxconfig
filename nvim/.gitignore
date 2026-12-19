@@ -6,3 +6,4 @@ debug
 foo.*
 *.log
 data
+/md-screen/node_modules/

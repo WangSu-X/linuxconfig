@@ -7,6 +7,7 @@
 ```sh
 mv ~/.config/nvim ~/.config/nvim.backup
 ln -s /path/to/linuxconfig/nvim ~/.config/nvim
+npm ci --prefix ~/.config/nvim/md-screen
 nvim
 ```
 
@@ -17,14 +18,15 @@ nvim
 - LazyVim 提供基础编辑器、LSP 集成、补全、格式化和代码导航。
 - `nvim-lspconfig` 配置 clangd，并增加 CUDA 内置函数定义跳转。
 - `render-markdown.nvim` 在缓冲区内渲染 Markdown，可用 `<leader>um` 切换。
-- `markdown-preview.nvim` 可用 `<leader>cp` 启动本地 Markdown 预览。
+- `markdown-preview.nvim` 可用 `<leader>cp` 启动浏览器预览。
+- `MarkdownScreen` 可用 `<leader>mp` 在终端分栏实时预览 Markdown，支持 Mermaid、KaTeX 和用 `![说明](相对路径)` 引用的本地图片。图片路径以 Markdown 文件所在目录为准。
 - Snacks 图片功能可在终端中预览常见图片格式。
 - `flash.nvim` 使用 `f` 跳转，并自定义字符查找行为。
 - `blink.cmp` 提供补全，并使用 Lua 模糊匹配器。
 - Snacks 终端配置了终端窗口布局，可用 `<F12>` 切换。
 - Treesitter 解析器和 Markdown 拼写配置覆盖常见源码与文档格式。
 
-Markdown 预览和图片插件依赖终端能力及外部工具。Markdown 预览需要 Node.js。图片渲染需要兼容的终端图形协议和图像转换工具。
+终端预览使用 Node.js 18 或以上版本、npm 和支持 Kitty 图形协议的终端。`npm ci` 安装锁定的渲染依赖和适用于 Linux x86-64 的无界面 Chromium。网络图片和 HTML `<img>` 可用浏览器预览查看。
 
 ### 快捷键与编辑器默认设置
 
@@ -34,7 +36,8 @@ Markdown 预览和图片插件依赖终端能力及外部工具。Markdown 预�
 - `<A-H>` 和 `<A-L>` 切换标签页。
 - `<F12>` 切换 Snacks 终端。
 - `<leader>um` 切换 Markdown 渲染。
-- `<leader>cp` 切换 Markdown 预览。
+- `<leader>mp` 切换终端 Markdown 预览。
+- `<leader>cp` 切换浏览器 Markdown 预览。
 
 编辑器使用实际 Tab 字符作为缩进，每级显示宽度为四列。通过 SSH 连接时，剪贴板集成使用 OSC 52。
 
